@@ -27,6 +27,7 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements.txt "pyinstaller==6.14.2"
 
       - name: Generate app icon
+        shell: bash
         run: |
           python - <<'PY'
           from PIL import Image, ImageDraw
