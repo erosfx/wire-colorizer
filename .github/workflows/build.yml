@@ -66,8 +66,11 @@ jobs:
           name: WireColorizer-windows
           path: WireColorizer-windows.zip
 
-      - name: Publish release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'Latest build' }}
+          body: |
+            线路原理图着色器 Windows 绿色版：下载 WireColorizer-windows.zip，解压后双击 WireColorizer.exe 运行，整个文件夹拷走即绿色版，无需安装。
           files: WireColorizer-windows.zip
