@@ -20,20 +20,23 @@
 
 ![标注导出效果](export-demo.jpg)
 
-## 快速开始（二选一）
+## 下载（推荐）
 
-### 方式一：打包成绿色版 exe（推荐，一劳永逸）
+**[下载最新绿色版 WireColorizer-windows.zip](https://github.com/erosfx/wire-colorizer/releases/download/latest/WireColorizer-windows.zip)**（约 118 MB，Windows 64 位）
 
-1. 解压本压缩包到任意文件夹；
-2. 双击 **`build.bat`**，等待它自动准备环境并打包（首次需联网，约几分钟）；
-3. 打包完成后得到 `dist\WireColorizer` 文件夹，里面是 `WireColorizer.exe`；
-4. **整个文件夹拷走即绿色版**：拷到任何 Windows 64 位电脑，双击 exe 即可运行，无需安装 Python，无需联网。
+解压后双击 `WireColorizer\WireColorizer.exe` 即可运行，无需安装、无需 Python。整个 `WireColorizer` 文件夹拷到任何 Windows 64 位电脑都能用。每次代码更新后，GitHub Actions 会自动打包并更新这个下载链接，链接不变。
 
-### 方式二：直接运行源码
+## 从源码运行 / 自行打包
 
-双击 **`run.bat`** 即可启动。脚本会自动检测系统是否有 Python 3.11+：有则创建虚拟环境运行；没有则自动从 python.org 下载官方 Python 静默安装到本目录的 `.python` 文件夹（不改系统设置、不需要管理员权限）。首次运行需联网下载环境，之后离线可用。
+### 方式一：直接运行源码
 
-> 说明：两个脚本都会在本目录生成 `.venv` 或 `.python` 环境文件夹，删除它们即完全卸载，不留痕迹。脚本为 UTF-8 编码并使用 `chcp 65001` 显示中文提示，Windows 10/11 均可正常显示。
+下载本仓库源码后双击 **`run.bat`** 即可启动。脚本固定使用自带的 Python 3.12.8（自动下载到本目录的 `.python` 文件夹，不改系统设置、不需要管理员权限），不依赖电脑上已装的 Python 版本。首次运行需联网下载环境，之后离线可用。
+
+### 方式二：自行打包绿色版 exe
+
+双击 **`build.bat`**，等待它自动准备环境并打包（首次需联网，约几分钟），完成后得到 `dist\WireColorizer` 文件夹，里面是 `WireColorizer.exe`，整个文件夹拷走即绿色版。
+
+> 说明：两个脚本都会在本目录生成 `.venv` 或 `.python` 环境文件夹，删除它们即完全卸载，不留痕迹。脚本提示为英文（避免中文编码问题），软件界面为中文。
 
 ## 使用方法
 
@@ -93,19 +96,19 @@
 安装微软 VC++ 运行库即可：https://aka.ms/vs/17/release/vc_redist.x64.exe （多数 Windows 已自带）。
 
 **杀毒软件报毒？**
-PyInstaller 打包的 exe 有时会被误报，这是打包工具的通病。把 `dist\WireColorizer` 文件夹加入杀毒软件白名单即可；不放心的话可用方式二直接运行源码。
+PyInstaller 打包的 exe 有时会被误报，这是打包工具的通病。把 `WireColorizer` 文件夹加入杀毒软件白名单即可；不放心的话可从源码直接运行。
 
-**打包后的文件夹有多大？**
-约 150–250MB（包含 Python 运行时与图像算法库），拷走时请整个文件夹一起拷，不要只拷 exe。
+**下载包 / 打包后的文件夹有多大？**
+下载的 zip 约 118 MB（包含 Python 运行时与图像算法库），拷走时请整个 `WireColorizer` 文件夹一起拷，不要只拷 exe。
 
 **手动安装（脚本失败时的备选）**
-1. 从 https://www.python.org 安装 Python 3.11 或更高版本，勾选 "Add python.exe to PATH"；
+1. 从 https://www.python.org 安装 Python 3.12，勾选 "Add python.exe to PATH"；
 2. 在本目录打开 cmd，执行 `pip install -r requirements.txt`；
 3. 执行 `python main.py` 运行；或 `pip install pyinstaller` 后执行 build.bat 里的 PyInstaller 命令打包。
 
 ## 技术说明
 
-- Python 3.11+ / PySide6 界面；numpy + scipy + scikit-image 图像算法。
+- Python 3.12 / PySide6 界面；numpy + scipy + scikit-image 图像算法。
 - 追踪原理：二值化提取深色线条 → 骨架化得到线路中心线 → 以「离骨架距离」构造代价图 → 最小代价寻路，路径自动贴合线路中心，断线处近似直线穿越。
 - 大图（边长超过 3000px）自动降采样计算，坐标映射回原图，不影响标注精度。
 - 工程文件 `.wcp` 为 JSON 格式（内嵌原图），可用文本编辑器查看。
